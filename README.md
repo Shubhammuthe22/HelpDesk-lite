@@ -2,7 +2,7 @@
 
 A small MERN application where employees raise IT support tickets and admins track them from report to resolution.
 
-**Live demo:** helpdesk-lite-5lds.onrender.com/ (free hosting, so the first load can take up to a minute)
+**Live demo:** https://helpdesk-lite-5lds.onrender.com/ (free hosting, so the first load can take up to a minute)
 **Repository:** https://github.com/Shubhammuthe22/HelpDesk-lite
 
 ## The problem
