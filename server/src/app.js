@@ -1,10 +1,15 @@
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
+
 import express from 'express';
 import cors from 'cors';
 import auth, { requireAuth } from './auth.js';
 import tickets from './tickets.js';
 
 const app = express();
-app.use(cors(), express.json());
+app.set('trust proxy', 1);
+app.use(helmet(), cors(), express.json());
+app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 }), auth);
 app.use('/api/auth', auth);
 app.use('/api/tickets', requireAuth, tickets);
 
